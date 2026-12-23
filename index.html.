@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FairyBrain 🧚‍♀️</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#fce4f1,#eadfff,#e2f5ff);
+ color:#684b78;
+ text-align:center;
+ padding:20px;
+}
+header{padding:20px}
+h1{font-size:38px;margin-bottom:5px}
+.card{
+ background:#ffffffd9;
+ border-radius:24px;
+ padding:20px;
+ margin:16px auto;
+ max-width:500px;
+ box-shadow:0 5px 18px #b99acb55;
+}
+button{
+ background:#d9b8f0;
+ border:0;
+ border-radius:18px;
+ padding:12px 18px;
+ margin:6px;
+ color:#553a69;
+ font-size:15px;
+ cursor:pointer;
+}
+button:active{transform:scale(.96)}
+input{
+ padding:12px;
+ border:1px solid #d5b5e8;
+ border-radius:12px;
+ width:75%;
+}
+.task{margin:10px;padding:10px;background:#f9edff;border-radius:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🧚‍♀️ FairyBrain</h1>
+<p>Your little magical world of productivity!</p>
+<p>✨ Dream • Play • Achieve ✨</p>
+</header>
+
+<div class="card">
+<h2>🌸 Welcome, Fairy!</h2>
+<p id="greeting">Ready for a magical day?</p>
+<button onclick="greet()">Meet Lumi</button>
+</div>
+
+<div class="card">
+<h2>🧚 Lumi's Corner</h2>
+<p id="lumi">Hello, fairy! I've been waiting for you! 💗</p>
+<button onclick="lumiTalk()">Talk to Lumi</button>
+</div>
+
+<div class="card">
+<h2>📖 Quest Book</h2>
+<input id="taskInput" placeholder="Write your magical quest...">
+<button onclick="addTask()">Add Quest +</button>
+<div id="tasks"></div>
+</div>
+
+<div class="card">
+<h2>⭐ Star Counter</h2>
+<h1 id="stars">0 ⭐</h1>
+<button onclick="earnStar()">Earn a Star!</button>
+</div>
+
+<div class="card">
+<h2>🎮 Fairy Games</h2>
+<p>Guess my magical number (1–5)!</p>
+<input id="guess" type="number" min="1" max="5" placeholder="Your guess">
+<button onclick="playGame()">Play!</button>
+<p id="gameResult"></p>
+</div>
+
+<div class="card">
+<h2>🌷 Daily Affirmation</h2>
+<p id="affirmation">You are capable of magical things!</p>
+<button onclick="newAffirmation()">New affirmation</button>
+</div>
+
+<script>
+let starCount=0;
+const messages=[
+"You're doing amazing, fairy! ✨",
+"One tiny step is still progress! 🌷",
+"Oops! I may have sprinkled glitter everywhere! 💗",
+"Let's conquer today's quests! 🧚‍♀️",
+"Your brain is full of magic!"
+];
+function greet(){
+document.getElementById("greeting").innerText=
+"Welcome back! Lumi missed your magical energy! 💕";
+}
+function lumiTalk(){
+document.getElementById("lumi").innerText=
+messages[Math.floor(Math.random()*messages.length)];
+}
+function addTask(){
+let input=document.getElementById("taskInput");
+if(!input.value.trim())return;
+let item=document.createElement("div");
+item.className="task";
+let check=document.createElement("input");
+check.type="checkbox";
+check.style.width="auto";
+let label=document.createElement("span");
+label.textContent=" "+input.value;
+check.onchange=function(){
+label.style.textDecoration=check.checked?"line-through":"none";
+if(check.checked){starCount++;document.getElementById("stars").innerText=starCount+" ⭐";}
+};
+item.appendChild(check);
+item.appendChild(label);
+document.getElementById("tasks").appendChild(item);
+input.value="";
+}
+function earnStar(){
+starCount++;
+document.getElementById("stars").innerText=starCount+" ⭐";
+}
+function playGame(){
+let guess=Number(document.getElementById("guess").value);
+let answer=Math.floor(Math.random()*5)+1;
+document.getElementById("gameResult").innerText=
+guess===answer?"YOU WON! Magical genius! 🌟":"Not this time! The number was "+answer+". Try again! 💕";
+}
+function newAffirmation(){
+const affirmations=[
+"I can do hard things! 🌸",
+"My little steps matter! ⭐",
+"I deserve kindness and patience! 💗",
+"I am learning every day! 🦋",
+"My imagination is powerful! ✨"
+];
+document.getElementById("affirmation").innerText=
+affirmations[Math.floor(Math.random()*affirmations.length)];
+}
+</script>
+</body>
+</html>
